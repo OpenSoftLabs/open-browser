@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_deep">#0B0D10</color>
+    <color name="bg_chrome">#13161C</color>
+    <color name="bg_surface">#1B1F27</color>
+    <color name="border">#262B35</color>
+    <color name="text_primary">#ECEFF4</color>
+    <color name="text_secondary">#98A2B3</color>
+    <color name="accent">#5B9DFF</color>
+    <color name="secure">#2DD47E</color>
+</resources>

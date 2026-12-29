@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Browser</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Tab Bar + Native Windows Controls -->
+    <header id="tabbar" class="tabbar">
+      <div id="tabs-container" class="tabs-container" role="tablist" aria-label="Browser tabs"></div>
+      <button id="btn-new-tab" class="icon-btn tab-add-btn" title="New tab (Ctrl+T)" aria-label="New tab">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <div id="titlebar-drag" class="titlebar-drag"></div>
+      <div class="window-controls" aria-label="Window controls">
+        <button id="win-min" class="win-btn" title="Minimize" aria-label="Minimize">
+          <svg viewBox="0 0 12 12"><path d="M1 6h10"/></svg>
+        </button>
+        <button id="win-max" class="win-btn" title="Maximize" aria-label="Maximize">
+          <svg id="win-max-icon" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1"/></svg>
+        </button>
+        <button id="win-close" class="win-btn win-close" title="Close" aria-label="Close">
+          <svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Toolbar -->
+    <nav id="toolbar" class="toolbar" aria-label="Navigation toolbar">
+      <div class="nav-group">
+        <button id="btn-back" class="icon-btn" title="Back (Alt+Left)" aria-label="Back">
+          <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <button id="btn-forward" class="icon-btn" title="Forward (Alt+Right)" aria-label="Forward">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button id="btn-reload" class="icon-btn" title="Reload (Ctrl+R)" aria-label="Reload">
+          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+        </button>
+        <span class="toolbar-sep"></span>
+        <button id="btn-home" class="icon-btn" title="Home" aria-label="Home">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
+        </button>
+      </div>
+
+      <!-- Address Bar -->
+      <div class="omnibox-wrap">
+        <div id="omnibox" class="omnibox">
+          <span id="omnibox-security" class="omnibox-security" title="Connection security">
+            <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </span>
+          <input
+            id="omnibox-input"
+            class="omnibox-input"
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="Search or enter address..."
+            aria-label="Address bar"
+          />
+          <button id="omnibox-go" class="omnibox-go" title="Go" aria-label="Go">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div id="omnibox-suggestions" class="omnibox-suggestions hidden"></div>
+      </div>
+
+      <!-- Right Action Buttons -->
+      <div class="action-group">
+        <button id="btn-bookmark" class="icon-btn" title="Bookmark this page (Ctrl+D)" aria-label="Bookmark">
+          <svg viewBox="0 0 24 24"><path d="M12 2.8l2.85 5.77 6.37.93-4.61 4.49 1.09 6.35L12 17.34 6.3 20.34l1.09-6.35L2.78 9.5l6.37-.93L12 2.8z"/></svg>
+        </button>
+        <button id="btn-extensions" class="icon-btn" title="Extensions" aria-label="Extensions">
+          <svg viewBox="0 0 24 24"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+        </button>
+        <span class="toolbar-sep"></span>
+        <button id="btn-profile" class="profile-btn" title="Open Soft Profile" aria-label="Profile">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 19.5c0-3.4 3.1-5.8 7-5.8s7 2.4 7 5.8"/></svg>
+        </button>
+        <button id="btn-menu" class="icon-btn" title="Menu" aria-label="Menu">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Optional Bookmarks Bar -->
+    <div id="bookmarks-bar" class="bookmarks-bar hidden"></div>
+
+    <!-- Main Body: Sidebar + Viewport -->
+    <div class="workspace">
+      <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+        <button class="side-item active" data-panel="home" title="Home">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="side-item" data-panel="bookmarks" title="Bookmarks">
+          <svg viewBox="0 0 24 24"><path d="M12 2.8l2.85 5.77 6.37.93-4.61 4.49 1.09 6.35L12 17.34 6.3 20.34l1.09-6.35L2.78 9.5l6.37-.93L12 2.8z"/></svg>
+          <span>Bookmarks</span>
+        </button>
+        <button class="side-item" data-panel="history" title="History">
+          <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3.5 2"/></svg>
+          <span>History</span>
+        </button>
+        <button class="side-item" data-panel="downloads" title="Downloads">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+          <span>Downloads</span>
+        </button>
+        <button class="side-item" data-panel="extensions" title="Extensions">
+          <svg viewBox="0 0 24 24"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
+          <span>Extensions</span>
+        </button>
+        <button class="side-item" data-panel="settings" title="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </aside>
+
+      <!-- Main Viewport Area (WebView2 child overlays this when browsing external URLs) -->
+      <main id="viewport" class="viewport">
+        <!-- Home / New Tab Surface -->
+        <section id="view-home" class="home-view">
+          <!-- Procedural Dark Graphite Waves Background -->
+          <svg class="home-waves" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="wave1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2c313a" stop-opacity="0.55"/>
+                <stop offset="50%" stop-color="#111318" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#22262e" stop-opacity="0.35"/>
+              </linearGradient>
+              <linearGradient id="wave2" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#3c434f" stop-opacity="0.45"/>
+                <stop offset="60%" stop-color="#0b0d10" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#1a1e24" stop-opacity="0.5"/>
+              </linearGradient>
+              <linearGradient id="edgeGloss" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+                <stop offset="45%" stop-color="#cfd6e2" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M-80 260 C 220 40, 560 40, 820 340 C 1080 640, 1280 560, 1540 280 L 1540 960 L -80 960 Z" fill="url(#wave1)"/>
+            <path d="M-80 420 C 240 260, 480 620, 920 460 C 1180 365, 1340 420, 1540 310 L 1540 960 L -80 960 Z" fill="url(#wave2)"/>
+            <path d="M-40 262 C 220 42, 560 42, 820 342 C 1080 642, 1280 562, 1520 282" fill="none" stroke="url(#edgeGloss)" stroke-width="1.6"/>
+            <path d="M180 920 C 520 620, 780 180, 1280 -20" fill="none" stroke="url(#edgeGloss)" stroke-width="1.4"/>
+            <path d="M840 920 C 1020 650, 1200 460, 1520 420" fill="none" stroke="url(#edgeGloss)" stroke-width="1.2"/>
+          </svg>
+
+          <!-- Top-right Weather & Date Widget -->
+          <div class="home-widget">
+            <div class="widget-weather">
+              <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.5" fill="#f5b82e"/>
+                <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="#f5b82e" stroke-width="1.9" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <div class="widget-temp" id="widget-clock">--:--</div>
+                <div class="widget-city" id="widget-city">Cairo, Egypt</div>
+              </div>
+            </div>
+            <span class="widget-divider"></span>
+            <div class="widget-date" id="widget-date">Sun, Dec 27, 2026</div>
+          </div>
+
+          <!-- Center Brand & Search -->
+          <div class="home-center">
+            <img src="logo.png" alt="Open Browser logo" class="home-logo" draggable="false" />
+            <h1 class="home-title">Open <span>Browser</span></h1>
+            <div class="home-tagline">
+              <span class="tagline-line"></span>
+              <span>Browse Beyond Limits</span>
+              <span class="tagline-line"></span>
+            </div>
+
+            <form id="home-search-form" class="home-search">
+              <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+              <input id="home-search-input" type="text" placeholder="Search the web..." autocomplete="off" />
+              <button type="submit" class="home-search-btn" title="Search" aria-label="Search">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </form>
+
+            <div id="quick-sites" class="quick-sites"></div>
+          </div>
+        </section>
+
+        <!-- Internal Panel View (Bookmarks, History, Downloads, Extensions, Settings) -->
+        <section id="view-panel" class="panel-view hidden"></section>
+
+        <!-- Dropdown Menu & Modals (shown cleanly over internal view or with WebView2 hidden) -->
+        <div id="menu-popover" class="menu-popover hidden"></div>
+        <div id="modal-backdrop" class="modal-backdrop hidden">
+          <div id="modal-card" class="modal-card"></div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Bottom Status Bar -->
+    <footer id="statusbar" class="statusbar">
+      <div class="status-left">
+        <span id="status-security" class="status-security secure">
+          <svg viewBox="0 0 24 24"><path d="M12 2.5L4.5 5.5v6c0 5 3.2 8.7 7.5 10 4.3-1.3 7.5-5 7.5-10v-6L12 2.5z"/><path d="M8.8 12.2l2.1 2.1 4.4-4.4"/></svg>
+          <span id="status-security-text">Secure Connection</span>
+        </span>
+        <span id="status-message" class="status-message"></span>
+      </div>
+      <div class="status-right">
+        <span class="status-globe" title="Network status">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        </span>
+        <button id="btn-zoom" class="status-btn" title="Click to reset zoom (Ctrl+0)">100%</button>
+        <span class="status-sep"></span>
+        <button id="btn-fullscreen" class="status-icon-btn" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

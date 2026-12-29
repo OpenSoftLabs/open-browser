@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Browser Setup</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Subtle silk wave background -->
+    <svg class="waves" viewBox="0 0 800 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gw1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2c323d" stop-opacity="0.55"/>
+          <stop offset="60%" stop-color="#0d1015" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#1e242f" stop-opacity="0.35"/>
+        </linearGradient>
+        <linearGradient id="gw2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#5b9dff" stop-opacity="0.14"/>
+          <stop offset="55%" stop-color="#0b0d10" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M-40 160 C 160 20, 380 40, 560 220 C 700 360, 780 300, 860 170 L 860 560 L -40 560 Z" fill="url(#gw1)"/>
+      <path d="M0 0 L 800 0 L 800 320 C 600 180, 360 320, 0 180 Z" fill="url(#gw2)"/>
+      <path d="M-20 162 C 160 22, 380 42, 560 222 C 700 362, 780 302, 840 172" fill="none" stroke="rgba(210,220,235,0.18)" stroke-width="1.2"/>
+    </svg>
+
+    <!-- Custom Title Bar -->
+    <header class="titlebar">
+      <div id="drag-area" class="drag-area">
+        <img src="logo-icon.png" alt="" class="tb-icon" />
+        <span class="tb-title" id="tb-title">Open Browser Setup</span>
+        <span class="tb-company">by Open Soft</span>
+      </div>
+      <div class="win-controls">
+        <button id="btn-min" class="win-btn" title="Minimize">
+          <svg viewBox="0 0 12 12"><path d="M1 6h10"/></svg>
+        </button>
+        <button id="btn-close" class="win-btn win-close" title="Close">
+          <svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Screen 1: Install Options -->
+    <main id="screen-welcome" class="screen">
+      <div class="hero">
+        <img src="logo.png" alt="Open Browser" class="hero-logo" draggable="false" />
+        <div class="hero-text">
+          <h1>Open <span>Browser</span></h1>
+          <p class="tagline">Browse Beyond Limits</p>
+          <div class="meta-pills">
+            <span class="pill" id="pill-version">v1.0.0</span>
+            <span class="pill" id="pill-size">Windows x64</span>
+            <span class="pill accent-pill">Official Installer</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="field-row">
+          <label for="install-dir">Install location</label>
+          <input id="install-dir" type="text" spellcheck="false" />
+        </div>
+
+        <div class="options-grid">
+          <label class="opt">
+            <input id="opt-desktop" type="checkbox" checked />
+            <span class="check"></span>
+            <span>Desktop shortcut</span>
+          </label>
+          <label class="opt">
+            <input id="opt-startmenu" type="checkbox" checked />
+            <span class="check"></span>
+            <span>Start Menu shortcut</span>
+          </label>
+          <label class="opt">
+            <input id="opt-launch" type="checkbox" checked />
+            <span class="check"></span>
+            <span>Launch after install</span>
+          </label>
+        </div>
+      </div>
+
+      <footer class="actions">
+        <span class="footer-note">© 2026 Open Soft · No admin rights required</span>
+        <button id="btn-install" class="btn-primary">
+          <span>Install Open Browser</span>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </footer>
+    </main>
+
+    <!-- Screen 1b: Uninstall Confirmation -->
+    <main id="screen-uninstall" class="screen hidden">
+      <div class="hero">
+        <img src="logo.png" alt="Open Browser" class="hero-logo" draggable="false" />
+        <div class="hero-text">
+          <h1>Uninstall <span>Open Browser</span></h1>
+          <p class="tagline">This will remove the application and shortcuts.</p>
+          <div class="meta-pills">
+            <span class="pill">Open Soft</span>
+            <span class="pill" id="uninst-ver">v1.0.0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="uninst-info">
+          Your personal bookmarks, history, and WebView2 profile data in <code>%APPDATA%\OpenSoft\OpenBrowser</code> will remain safe unless you delete them manually.
+        </p>
+      </div>
+
+      <footer class="actions">
+        <button id="btn-uninst-cancel" class="btn-ghost">Cancel</button>
+        <button id="btn-uninstall" class="btn-danger">Uninstall</button>
+      </footer>
+    </main>
+
+    <!-- Screen 2: Progress -->
+    <main id="screen-progress" class="screen center hidden">
+      <img src="logo.png" alt="Open Browser" class="progress-logo" draggable="false" />
+      <h2 id="prog-heading">Installing Open Browser</h2>
+      <p id="prog-message" class="prog-message">Preparing...</p>
+      <div class="prog-track">
+        <div id="prog-bar" class="prog-bar"></div>
+      </div>
+      <div id="prog-percent" class="prog-percent">0%</div>
+    </main>
+
+    <!-- Screen 3: Complete -->
+    <main id="screen-done" class="screen center hidden">
+      <div id="done-icon" class="done-icon">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <h2 id="done-title">You're all set!</h2>
+      <p id="done-subtitle" class="prog-message">Open Browser has been installed successfully.</p>
+      <div class="done-actions">
+        <button id="btn-done-close" class="btn-ghost">Close</button>
+        <button id="btn-done-launch" class="btn-primary">
+          <span>Launch Open Browser</span>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
